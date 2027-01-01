@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO upload_chunks (upload_id, chunk_offset, chunk_size, chunk_sha256)\n        VALUES ($1, $2, $3, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": ["Uuid", "Int8", "Int8", "Bpchar"]
+    },
+    "nullable": []
+  },
+  "hash": "dfe9072d3c38e03b8b7836f1b776537f7cd26cf82aec98672581323ff4794e77"
+}

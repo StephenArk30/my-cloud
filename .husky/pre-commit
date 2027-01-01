@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+pnpm lint-staged
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm coverage
+bash scripts/secrets.sh protect --staged

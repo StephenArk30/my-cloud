@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE files SET status = 'deleted', deleted_at = $2, updated_at = $2\n                WHERE id = $1 AND status = 'active'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": ["Uuid", "Timestamptz"]
+    },
+    "nullable": []
+  },
+  "hash": "eb69996ec2c8e746c89f20f34d8737ef83b4f351ccc4460c171cc37952c46b54"
+}

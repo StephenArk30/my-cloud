@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO node_state\n            (cluster_id, epoch, role, next_seq, applied_seq, reported_primary_seq)\n        VALUES ($1, 1, $2, 1, 0, 0)\n        ON CONFLICT (singleton) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": ["Uuid", "Text"]
+    },
+    "nullable": []
+  },
+  "hash": "dee68fc41eea52b9912ca42b8b2e334b7ed7c795ee3ed66b302bca94788b0cc3"
+}

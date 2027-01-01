@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT chunk_offset AS offset, chunk_size AS size, chunk_sha256 AS sha256\n        FROM upload_chunks WHERE upload_id = $1 ORDER BY chunk_offset",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "offset",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "size",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "sha256",
+        "type_info": "Bpchar"
+      }
+    ],
+    "parameters": {
+      "Left": ["Uuid"]
+    },
+    "nullable": [false, false, false]
+  },
+  "hash": "917662b1a7ee449f6d305a720833a1ea427e4b2378d78480ce60582fa27b26e8"
+}

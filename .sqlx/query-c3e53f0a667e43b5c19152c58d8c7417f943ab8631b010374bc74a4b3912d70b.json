@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO upload_sessions\n            (id, user_id, name, mime_type, size_bytes, expected_sha256, expires_at)\n        VALUES ($1, $2, $3, $4, $5, $6, $7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": ["Uuid", "Uuid", "Text", "Text", "Int8", "Bpchar", "Timestamptz"]
+    },
+    "nullable": []
+  },
+  "hash": "c3e53f0a667e43b5c19152c58d8c7417f943ab8631b010374bc74a4b3912d70b"
+}

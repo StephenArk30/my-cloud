@@ -1,0 +1,39 @@
+.page {
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+
+.content {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #10265f;
+}
+
+.logo {
+  color: #fff;
+  font-size: 28px;
+}
+
+.title {
+  margin: 0 !important;
+  color: #fff !important;
+  white-space: nowrap;
+}
+
+@media (width <= 600px) {
+  .title {
+    display: none;
+  }
+
+  .header {
+    padding-inline: 16px;
+  }
+}

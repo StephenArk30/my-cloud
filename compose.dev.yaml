@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: mycloud
+      POSTGRES_PASSWORD: development-only-password
+      POSTGRES_DB: mycloud
+    ports:
+      - "55432:5432"
+    volumes:
+      - mycloud-dev-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mycloud -d mycloud"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  mycloud-dev-db:

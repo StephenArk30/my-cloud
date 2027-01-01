@@ -1,0 +1,9 @@
+target
+node_modules
+web/dist
+web/coverage
+web/playwright-report
+web/test-results
+pnpm-lock.yaml
+Cargo.lock
+automations

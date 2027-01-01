@@ -1,0 +1,10 @@
+.wrapper {
+  display: grid;
+  min-height: 60vh;
+  place-items: center;
+}
+
+.card {
+  width: min(100%, 420px);
+  box-shadow: 0 16px 48px rgb(31 56 88 / 10%);
+}

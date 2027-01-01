@@ -1,0 +1,4 @@
+# Fail on high/critical vulnerabilities as required by the project baseline.
+# The MySQL/SQLite drivers are optional and are not compiled by this PostgreSQL-only service.
+[advisories]
+severity_threshold = "high"

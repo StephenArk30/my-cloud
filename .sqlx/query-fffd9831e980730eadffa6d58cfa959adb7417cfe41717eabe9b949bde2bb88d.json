@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE node_state SET reported_primary_seq = $1,\n                last_sync_at = now(), last_error = NULL WHERE singleton AND role = 'replica'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": ["Int8"]
+    },
+    "nullable": []
+  },
+  "hash": "fffd9831e980730eadffa6d58cfa959adb7417cfe41717eabe9b949bde2bb88d"
+}

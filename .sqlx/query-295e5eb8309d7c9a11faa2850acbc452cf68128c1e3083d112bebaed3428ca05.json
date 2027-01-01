@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE upload_sessions SET status = 'completed', result_file_id = $2,\n            completed_at = now(), updated_at = now() WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": ["Uuid", "Uuid"]
+    },
+    "nullable": []
+  },
+  "hash": "295e5eb8309d7c9a11faa2850acbc452cf68128c1e3083d112bebaed3428ca05"
+}

@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+set -eu
+
+pnpm test:integration
+pnpm coverage
+pnpm audit:deps

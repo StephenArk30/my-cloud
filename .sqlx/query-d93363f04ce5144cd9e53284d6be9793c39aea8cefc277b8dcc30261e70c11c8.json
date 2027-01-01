@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO download_tickets (id, token_hash, file_id, user_id, expires_at)\n        VALUES ($1, $2, $3, $4, $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": ["Uuid", "Bpchar", "Uuid", "Uuid", "Timestamptz"]
+    },
+    "nullable": []
+  },
+  "hash": "d93363f04ce5144cd9e53284d6be9793c39aea8cefc277b8dcc30261e70c11c8"
+}

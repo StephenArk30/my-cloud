@@ -1,0 +1,77 @@
+name: my-cloud
+
+x-common: &common
+  image: my-cloud:local
+  restart: unless-stopped
+  environment: &common-env
+    ADMIN_USERNAME: ${ADMIN_USERNAME}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    REPLICATION_TOKEN: ${REPLICATION_TOKEN}
+    PROMOTION_TOKEN: ${PROMOTION_TOKEN}
+    MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-1073741824}
+    SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-24}
+    REPLICATION_BATCH_SIZE: ${REPLICATION_BATCH_SIZE:-50}
+    REPLICATION_POLL_MS: ${REPLICATION_POLL_MS:-1000}
+    RUST_LOG: ${RUST_LOG:-my_cloud_backend=info,tower_http=info}
+
+x-database: &database
+  image: postgres:17-alpine
+  restart: unless-stopped
+  environment: &database-env
+    POSTGRES_USER: mycloud
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    POSTGRES_DB: mycloud
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U mycloud -d mycloud"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+services:
+  primary-db:
+    <<: *database
+    volumes:
+      - primary-db-data:/var/lib/postgresql/data
+
+  primary:
+    <<: *common
+    build: .
+    environment:
+      <<: *common-env
+      NODE_ROLE: primary
+      DATABASE_URL: postgres://mycloud:${POSTGRES_PASSWORD}@primary-db:5432/mycloud
+    ports:
+      - "8080:8080"
+    volumes:
+      - primary-data:/data
+    depends_on:
+      primary-db:
+        condition: service_healthy
+
+  replica-db:
+    <<: *database
+    volumes:
+      - replica-db-data:/var/lib/postgresql/data
+
+  replica:
+    <<: *common
+    environment:
+      <<: *common-env
+      NODE_ROLE: replica
+      PRIMARY_URL: ${PRIMARY_URL:-http://primary:8080}
+      DATABASE_URL: postgres://mycloud:${POSTGRES_PASSWORD}@replica-db:5432/mycloud
+    ports:
+      - "8081:8080"
+    volumes:
+      - replica-data:/data
+    depends_on:
+      primary:
+        condition: service_healthy
+      replica-db:
+        condition: service_healthy
+
+volumes:
+  primary-db-data:
+  primary-data:
+  replica-db-data:
+  replica-data:

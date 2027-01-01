@@ -1,0 +1,10 @@
+target
+node_modules
+web/node_modules
+web/dist
+.git
+.env
+.env.*
+data
+coverage
+automations

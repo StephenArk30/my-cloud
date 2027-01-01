@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "deny": [
+      "Bash(git commit *--no-verify*)",
+      "Bash(git commit -n)",
+      "Bash(git commit -n *)",
+      "Bash(git commit * -n)",
+      "Bash(git commit * -n *)",
+      "Bash(git push *--no-verify*)"
+    ],
+    "ask": [
+      "Edit(**/tsconfig*.json)",
+      "Write(**/tsconfig*.json)",
+      "Edit(**/eslint.config.js)",
+      "Write(**/eslint.config.js)",
+      "Edit(**/vite.config.ts)",
+      "Write(**/vite.config.ts)",
+      "Edit(.lintstagedrc.json)",
+      "Write(.lintstagedrc.json)",
+      "Edit(commitlint.config.cjs)",
+      "Write(commitlint.config.cjs)",
+      "Edit(rustfmt.toml)",
+      "Write(rustfmt.toml)",
+      "Edit(.husky/**)",
+      "Write(.husky/**)",
+      "Edit(.codebuddy/**)",
+      "Write(.codebuddy/**)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CODEBUDDY_PROJECT_DIR\"/.codebuddy/hooks/guard-quality.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

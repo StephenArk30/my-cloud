@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT cluster_id, epoch, role, next_seq, applied_seq,\n            reported_primary_seq, last_sync_at, last_error\n        FROM node_state WHERE singleton FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "cluster_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "epoch",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "next_seq",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "applied_seq",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "reported_primary_seq",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "last_sync_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "last_error",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [false, false, false, false, false, false, true, true]
+  },
+  "hash": "a4e3d73f65f3d71f40d617255c27242b39fd1e05597931b6d65b2b8f889f6b91"
+}
